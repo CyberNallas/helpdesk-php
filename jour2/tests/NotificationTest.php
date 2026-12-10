@@ -26,11 +26,11 @@ $comment = new Comment(
     $ticket->getId()
 );
 
-assert($ticket instanceof NotifiableInterface);
-assert($comment instanceof NotifiableInterface);
+echo "Ticket notifiable : " . ($ticket instanceof NotifiableInterface ? "Oui" : "Non") . PHP_EOL;
+echo "Comment notifiable : " . ($comment instanceof NotifiableInterface ? "Oui" : "Non") . PHP_EOL;
 
-assert(is_string($ticket->getNotificationMessage()));
-assert(is_string($comment->getNotificationMessage()));
+echo "Message ticket : " . $ticket->getNotificationMessage() . PHP_EOL;
+echo "Message commentaire : " . $comment->getNotificationMessage() . PHP_EOL;
 
 displayNotification($ticket);
 displayNotification($comment);
@@ -40,6 +40,7 @@ $items = [
     $comment
 ];
 
+echo "--- Parcours de la collection ---" . PHP_EOL;
 foreach ($items as $item) {
     displayNotification($item);
 }

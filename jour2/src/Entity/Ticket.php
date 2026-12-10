@@ -1,4 +1,3 @@
-
 <?php
 
 use App\Contract\NotifiableInterface;
@@ -82,9 +81,14 @@ class Ticket implements NotifiableInterface
         $this->priority = $newPriority;
     }
 
-    public function status(string $newStatus): void
+    public function changeStatus(string $newStatus): void
     {
         $this->status = $newStatus;
+    }
+
+    public function close(): void
+    {
+        $this->status = 'ferme';
     }
 
     public function getCreator(): User
@@ -117,4 +121,3 @@ class Ticket implements NotifiableInterface
         return $this->comments;
     }
 }
-
